@@ -7,7 +7,7 @@
 
   const QUALITIES = [144, 240, 360, 480, 720, 1080, 2048, 3840, 7680];
   const QUALITY_LABELS = ['144', '240', '360', '480', '720', '1080', '2k', '4k', '8k'];
-  const FPS_LIST = [30, 40, 50, 60, 70, 80, 90, 120, 144, 165, 185, 240];
+  const FPS_LIST = [30, 60, 120];
   const FORMATS = ['jpg', 'png', 'webp'];
   const CONFIG_NAME = '@zanixd0xzbfazk';
   const LS_CONFIG = 'xzb-fazk-config';
@@ -22,6 +22,7 @@
     codec: 'avc',
     imageFormat: 'jpg',
     outputName: 'zanixd0xzbfazk',
+    showAllQuality: false,
     exportedBlob: null,
     exportedName: null,
     busy: false
@@ -42,6 +43,8 @@
     progressWrap: $('progressWrap'), progressFill: $('progressFill'),
     progressLabel: $('progressLabel'), status: $('status'), toast: $('toast')
   };
+
+  const isVideo = (f) => f.type.startsWith('video/') || /\.(mp4|mov|mkv|webm|m4v)$/i.test(f.name);
 
   /* ---------- UI helpers ---------- */
   function setStatus(text) { el.status.textContent = text; }
@@ -74,8 +77,14 @@
     });
   }
   function rebuildChips() {
-    chips(el.qualityChips, QUALITIES.map((q, i) => ({ value: q, label: QUALITY_LABELS[i] })),
-      state.quality, (v) => { state.quality = +v; persistConfig(); rebuildChips(); });
+    const offered = state.showAllQuality ? [720, 1080, 2048, 3840] : [state.quality];
+    const items = offered.map((q) => ({ value: q, label: QUALITY_LABELS[QUALITIES.indexOf(q)] || String(q) }));
+    if (!state.showAllQuality) items.push({ value: 'view', label: 'view all ›' });
+    chips(el.qualityChips, items, state.quality, (v) => {
+      if (v === 'view') state.showAllQuality = true;
+      else { state.quality = +v; state.showAllQuality = false; persistConfig(); }
+      rebuildChips();
+    });
     chips(el.fpsChips, FPS_LIST.map((f) => ({ value: f, label: String(f) })),
       state.fps, (v) => { state.fps = +v; persistConfig(); rebuildChips(); });
     chips(el.codecChips, [
@@ -102,7 +111,8 @@
   }
   function qualityLabel(w, h) {
     if (!w || !h) return '—';
-    const short = Math.min(w, h);
+    const side = Math.min(w, h);
+    const short = side >= 4320 ? 7680 : side >= 2160 ? 3840 : side >= 1440 ? 2048 : side;
     let best = 0;
     for (let i = 1; i < QUALITIES.length; i++) {
       if (Math.abs(QUALITIES[i] - short) < Math.abs(QUALITIES[best] - short)) best = i;
@@ -125,7 +135,8 @@
     const swap = meta.rotation === 90 || meta.rotation === 270;
     const dw = swap ? meta.height : meta.width;
     const dh = swap ? meta.width : meta.height;
-    const scale = quality >= 144 ? quality / Math.max(dw, dh) : 1;
+    const short = { 2048: 1440, 3840: 2160, 7680: 4320 }[quality] || quality;
+    const scale = quality >= 144 ? short / Math.min(dw, dh) : 1;
     const even = (n) => Math.max(2, Math.round(n / 2) * 2);
     return { width: even(dw * scale), height: even(dh * scale), swap };
   }
@@ -363,18 +374,19 @@
     setProgress(null);
     setStatus('Reading file info...');
     el.filePill.hidden = false;
-    el.fileKind.textContent = file.type.startsWith('video/') ? 'VIDEO' : 'PHOTO';
+    el.fileKind.textContent = isVideo(file) ? 'VIDEO' : 'PHOTO';
     el.fileName.textContent = file.name;
     try {
-      const meta = file.type.startsWith('video/') ? await probeVideo(file) : await probePhoto(file);
+      const meta = isVideo(file) ? await probeVideo(file) : await probePhoto(file);
       state.kind = meta.kind;
       state.meta = meta;
       if (meta.kind === 'video') {
-        state.quality = nearest(QUALITIES, meta.width && meta.height ? Math.min(meta.width, meta.height) : 1080);
+        state.quality = 1080;
+        state.showAllQuality = false;
         state.fps = meta.mp4 && meta.mp4.fps > 0 ? nearest(FPS_LIST, Math.round(meta.mp4.fps)) : 30;
         if (/hvc|hevc/i.test(meta.mp4 ? meta.mp4.codec : '')) state.codec = 'hevc';
       } else {
-        state.quality = nearest(QUALITIES, Math.max(meta.width, meta.height) || 1080);
+        state.quality = 1080;
       }
       setInfo(el.infoQuality, meta.quality);
       setInfo(el.infoFps, meta.kind === 'video' ? (meta.fps || '—') : '— (photo)');
@@ -422,8 +434,9 @@
       w = canvas.width; h = canvas.height;
     }
     onProgress(35, 'Resizing...');
-    if (state.quality >= 144 && Math.max(w, h) !== state.quality) {
-      const scale = state.quality / Math.max(w, h);
+    const short = { 2048: 1440, 3840: 2160, 7680: 4320 }[state.quality] || state.quality;
+    if (short >= 144 && Math.min(w, h) !== short) {
+      const scale = short / Math.min(w, h);
       const nw = Math.max(1, Math.round(w * scale));
       const nh = Math.max(1, Math.round(h * scale));
       const scaled = document.createElement('canvas');
@@ -728,6 +741,7 @@
       state.exportedName = `@${base}.${result.ext}`;
       state.exportedNote = result.note;
       el.btnDownload.disabled = false;
+      if (window.xzbUsed) window.xzbUsed();
       setProgress(100, '100%');
       setStatus(`Exported ${state.exportedName} — ${result.note}`);
       toast('Export ready — ' + state.exportedName);

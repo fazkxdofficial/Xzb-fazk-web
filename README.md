@@ -25,3 +25,13 @@ No build step, no CDN at runtime — `vendor/mp4box.all.js` and `vendor/mp4-muxe
 ## Deploy
 
 Static site: push to `main` with GitHub Pages enabled on `/` (root).
+
+## Visitor / usage counter
+1. In the Firebase console, create a project and a Realtime Database.
+2. Set these rules (each write can only add 1):
+```json
+{"rules":{"stats":{".read":true,"$k":{".write":"$k === 'views' || $k === 'used'",".validate":"newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"}}}}
+```
+3. Paste the database URL into `config.js`.
+
+`views` counts visits (once per tab session). `used` counts successful exports.

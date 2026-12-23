@@ -406,3 +406,17 @@ body {
   .chip { padding: 7px 10px; font-size: 11px; }
   .name-row { flex-wrap: wrap; }
 }
+
+/* ---------- intro, layer, logo ---------- */
+.orb { filter: none; animation: none; will-change: auto; }
+.logo img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.overlay { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; background: #070b14; color: #eef6ff; }
+.overlay[hidden] { display: none; }
+#loader img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 37% center; }
+#loader h2 { position: relative; margin-top: 14vh; font-size: 2.4rem; text-shadow: 0 2px 14px #000, 0 0 4px #000; }
+.load-foot { position: absolute; left: 16px; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); text-shadow: 0 1px 6px #000; font-family: monospace; }
+.load-foot div { display: flex; justify-content: space-between; margin-bottom: 8px; }
+#loadBar { display: block; height: 5px; background: #6ee7b7; transform-origin: left; transform: scaleX(0); }
+#layer { justify-content: center; padding: 24px; text-align: center; background: rgba(5,9,18,.93); gap: 12px; }
+#layer a { color: #67e8f9; }
+#layerClose:disabled { opacity: .5; }

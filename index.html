@@ -18,10 +18,24 @@
     <div class="mesh"></div>
   </div>
 
+  <div class="overlay" id="loader">
+    <img src="assets/loading.jpg" alt="">
+    <h2>Fazk XD0</h2>
+    <div class="load-foot"><div><span id="loadPct">1%</span><span>Used : <b id="usedCount">000000</b></span></div><i id="loadBar"></i></div>
+  </div>
+  <div class="overlay" id="layer" hidden>
+    <h2>Thanks for visiting my website</h2>
+    <p>Please take responsibility for how you use it. Use at your own risk.<br>Support me here:</p>
+    <a href="https://t.me/zanixd" target="_blank" rel="noopener">Telegram admin · t.me/zanixd</a>
+    <a href="https://t.me/heloimal" target="_blank" rel="noopener">Telegram channel · t.me/heloimal</a>
+    <a href="https://youtube.com/@fazkxd" target="_blank" rel="noopener">YouTube · @fazkxd</a>
+    <button class="btn btn-primary" id="layerClose" type="button" disabled>Close (2.5s)</button>
+  </div>
+
   <main class="shell">
     <header class="glass header">
       <div class="brand">
-        <div class="logo"><span>Xz</span></div>
+        <div class="logo"><img src="assets/logo.jpg" alt="Xzb - fazk logo"></div>
         <div class="brand-copy">
           <h1>Xzb <em>- fazk</em></h1>
           <p class="tagline">Fazk XD0 <span class="dot">·</span> @copyrigth by bro seyha</p>
@@ -45,7 +59,7 @@
           <button class="btn btn-primary" id="btnChoose" type="button">Choose file</button>
           <button class="btn btn-glass" id="btnConfig" type="button">Load config</button>
         </div>
-        <input id="fileInput" type="file" accept="video/*,image/*" hidden>
+        <input id="fileInput" type="file" accept="video/*,image/*,.mkv,.mov" hidden>
         <input id="configInput" type="file" accept=".txt,.config,*/*" hidden>
       </div>
       <div class="file-pill" id="filePill" hidden>
@@ -77,12 +91,12 @@
       </div>
 
       <div class="opt-group">
-        <label class="mono">= 144,240,360,480,720,1080,2k,4k,8k</label>
+        <label class="mono">= quality</label>
         <div class="chips" id="qualityChips"></div>
       </div>
 
       <div class="opt-group" id="fpsGroup">
-        <label class="mono">= frame rate: 30,40,50,60,70,80,90,120,144,165,185,240</label>
+        <label class="mono">= frame rate (video)</label>
         <div class="chips" id="fpsChips"></div>
       </div>
 
@@ -118,12 +132,12 @@
       </div>
       <div class="btn-row big">
         <button class="btn btn-primary wide-btn" id="btnExport" type="button">&gt;&gt;&gt;&gt;&gt;&gt; export &lt;&lt;&lt;&lt;&lt;</button>
-        <button class="btn btn-secondary wide-btn" id="btnDownload" type="button" disabled>&gt;&gt;&gt;&gt;&gt;&gt; download &lt;&lt;&lt;&lt;</button>
+        <button class="btn btn-secondary wide-btn" id="btnDownload" type="button" disabled>-&gt; download now &lt;-</button>
       </div>
       <p class="status mono" id="status">Ready — choose file</p>
     </section>
 
-    <footer class="footer mono">Xzb - fazk · Fazk XD0 · local processing, nothing uploaded</footer>
+    <footer class="footer mono">Xzb - fazk · Fazk XD0 · your files stay on your device · Used : <b id="usedFoot">000000</b> · Viewed : <b id="viewCount">000000</b> <span id="countNote"></span></footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -131,5 +145,7 @@
   <script src="vendor/mp4box.all.js"></script>
   <script src="vendor/mp4-muxer.js"></script>
   <script src="app.js"></script>
+  <script src="config.js"></script>
+  <script src="intro.js"></script>
 </body>
 </html>
