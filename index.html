@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="Xzb - fazk: liquid glass media inspector and exporter for video and photo.">
+  <title>Xzb - fazk · Liquid Glass</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23134e4a'/%3E%3Crect x='14' y='16' width='14' height='32' rx='4' fill='%236ee7b7'/%3E%3Crect x='36' y='16' width='14' height='32' rx='4' fill='%2367e8f9'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="mesh"></div>
+  </div>
+
+  <main class="shell">
+    <header class="glass header">
+      <div class="brand">
+        <div class="logo"><span>Xz</span></div>
+        <div class="brand-copy">
+          <h1>Xzb <em>- fazk</em></h1>
+          <p class="tagline">Fazk XD0 <span class="dot">·</span> @copyrigth by bro seyha</p>
+        </div>
+      </div>
+      <div class="header-badge"><i></i> LIQUID GLASS <span>v1.0</span></div>
+    </header>
+
+    <section class="glass drop-card" id="dropZone">
+      <div class="sheen"></div>
+      <div class="drop-inner">
+        <div class="drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 31V10m0 0-7 7m7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 30v5a5 5 0 0 0 5 5h20a5 5 0 0 0 5-5v-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2 class="mono">&gt;&gt;&gt; choose file&lt;&lt;&lt;&lt;</h2>
+        <p class="muted">Drop a video or photo here, or pick from your device</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnChoose" type="button">Choose file</button>
+          <button class="btn btn-glass" id="btnConfig" type="button">Load config</button>
+        </div>
+        <input id="fileInput" type="file" accept="video/*,image/*" hidden>
+        <input id="configInput" type="file" accept=".txt,.config,*/*" hidden>
+      </div>
+      <div class="file-pill" id="filePill" hidden>
+        <span class="file-kind" id="fileKind">VIDEO</span>
+        <span class="file-name" id="fileName">—</span>
+        <button type="button" class="icon-btn" id="btnClear" title="Clear file">×</button>
+      </div>
+    </section>
+
+    <section class="glass info-card">
+      <div class="section-head">
+        <h2 class="mono">&gt;&gt;&gt; info [ video/photo ]</h2>
+        <span class="divider-line"></span>
+        <span class="mono muted">==========</span>
+      </div>
+      <div class="info-grid">
+        <div class="stat"><span class="k mono">&gt; quality:</span><span class="v mono" id="infoQuality">—</span></div>
+        <div class="stat"><span class="k mono">&gt; frame rate: (video only)</span><span class="v mono" id="infoFps">—</span></div>
+        <div class="stat wide"><span class="k mono">&gt; Path:</span><span class="v mono" id="infoPath">—</span></div>
+        <div class="stat"><span class="k mono">&gt; date :</span><span class="v mono" id="infoDate">—</span></div>
+        <div class="stat"><span class="k mono">&gt; Codec :</span><span class="v mono" id="infoCodec">—</span></div>
+      </div>
+    </section>
+
+    <section class="glass options-card">
+      <div class="section-head">
+        <h2 class="mono">[] option</h2>
+        <span class="divider-line"></span>
+      </div>
+
+      <div class="opt-group">
+        <label class="mono">= 144,240,360,480,720,1080,2k,4k,8k</label>
+        <div class="chips" id="qualityChips"></div>
+      </div>
+
+      <div class="opt-group" id="fpsGroup">
+        <label class="mono">= frame rate: 30,40,50,60,70,80,90,120,144,165,185,240</label>
+        <div class="chips" id="fpsChips"></div>
+      </div>
+
+      <div class="opt-group">
+        <label class="mono">&gt; Codec : [ H.265/HEVC or H.264/AVC ]</label>
+        <div class="chips" id="codecChips"></div>
+      </div>
+
+      <div class="opt-group" id="formatGroup" hidden>
+        <label class="mono">= photo format</label>
+        <div class="chips" id="formatChips"></div>
+      </div>
+    </section>
+
+    <section class="glass config-card">
+      <div class="section-head">
+        <h2 class="mono">#cofing file</h2>
+        <span class="divider-line"></span>
+      </div>
+      <p class="hint mono">config name file= @zanixd0xzbfazk ( example: @zanixd0xzbfazk.mp4 )</p>
+      <div class="name-row">
+        <span class="at mono">@</span>
+        <input id="outputName" type="text" value="zanixd0xzbfazk" spellcheck="false" autocomplete="off" aria-label="Output name">
+        <span class="ext mono" id="outputExt">.mp4</span>
+        <button class="btn btn-glass sm" id="btnSaveConfig" type="button">save config</button>
+      </div>
+    </section>
+
+    <section class="glass export-card">
+      <div class="progress-wrap" id="progressWrap" hidden>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="mono progress-label" id="progressLabel">0%</span>
+      </div>
+      <div class="btn-row big">
+        <button class="btn btn-primary wide-btn" id="btnExport" type="button">&gt;&gt;&gt;&gt;&gt;&gt; export &lt;&lt;&lt;&lt;&lt;</button>
+        <button class="btn btn-secondary wide-btn" id="btnDownload" type="button" disabled>&gt;&gt;&gt;&gt;&gt;&gt; download &lt;&lt;&lt;&lt;</button>
+      </div>
+      <p class="status mono" id="status">Ready — choose file</p>
+    </section>
+
+    <footer class="footer mono">Xzb - fazk · Fazk XD0 · local processing, nothing uploaded</footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/mp4box.all.js"></script>
+  <script src="vendor/mp4-muxer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
